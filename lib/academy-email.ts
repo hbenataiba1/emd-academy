@@ -95,7 +95,7 @@ function withOpenPixel(html: string, logId: string) {
  */
 export async function sendAcademyEmail(
   input: AcademyEmailInput,
-): Promise<{ sent: boolean; reason?: string }> {
+): Promise<{ sent: boolean; reason?: string; logId?: string }> {
   if (!microsoftConfigured()) {
     return { sent: false, reason: 'Microsoft email is not set up (MICROSOFT_* variables).' };
   }
@@ -182,7 +182,7 @@ export async function sendAcademyEmail(
       sent_at: new Date().toISOString(),
       error_message: null,
     });
-    return { sent: true };
+    return { sent: true, logId: row.id };
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Email failed.';
     // Do not leave the log on "queued" forever: record why it was not sent.

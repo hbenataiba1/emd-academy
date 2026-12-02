@@ -1,5 +1,6 @@
 'use client';
 
+import { InstructorChat } from '@/components/instructor-chat';
 import { InstructorGuide } from '@/components/instructor-guide';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -11,7 +12,6 @@ import {
   LayoutDashboard,
   LoaderCircle,
   LogOut,
-  Mail,
   MessageSquare,
   Plus,
   Receipt,
@@ -45,7 +45,6 @@ export type DashboardPage =
   | 'reviews'
   | 'earnings'
   | 'payment'
-  | 'contact'
   | 'profile';
 
 const NAV: { key: DashboardPage; label: string; href: string; icon: typeof BookOpen }[] = [
@@ -59,7 +58,6 @@ const NAV: { key: DashboardPage; label: string; href: string; icon: typeof BookO
   { key: 'reviews', label: 'Reviews', href: '/academy/instructor/reviews', icon: Star },
   { key: 'earnings', label: 'Earnings', href: '/academy/instructor/earnings', icon: Wallet },
   { key: 'payment', label: 'Payment details', href: '/academy/instructor/payment', icon: CreditCard },
-  { key: 'contact', label: 'Contact us', href: '/academy/instructor/contact', icon: Mail },
 ];
 
 /**
@@ -81,7 +79,7 @@ export function InstructorShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const stored = getStoredAcademySession();
     if (!stored) {
-      window.location.assign(`/academy/login?next=${encodeURIComponent(window.location.pathname)}`);
+      window.location.assign(`/academy/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
       return;
     }
 
@@ -266,6 +264,7 @@ export function InstructorShell({ children }: { children: React.ReactNode }) {
             {ready ? children : <DashboardContentSkeleton variant="overview" />}
           </main>
           <InstructorGuide />
+          {ready ? <InstructorChat /> : null}
         </div>
       )}
     </div>

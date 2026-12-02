@@ -292,7 +292,7 @@ export function InstructorGuide() {
       <button
         type="button"
         onClick={() => update({ index: stepsHere[0]?.index ?? 0, status: 'active' })}
-        className="fixed bottom-5 right-5 z-[130] inline-flex items-center gap-2 rounded-full bg-[#7c3aed] px-4 py-3 text-sm font-black text-white shadow-xl hover:bg-[#6d31dc]"
+        className="fixed bottom-[76px] right-[88px] z-[130] inline-flex items-center gap-2 rounded-full bg-[#7c3aed] px-4 py-3 text-sm font-black text-white shadow-xl hover:bg-[#6d31dc]"
       >
         <CircleHelp className="size-4" aria-hidden="true" /> Guide
       </button>

@@ -439,7 +439,7 @@ export async function DELETE(
   const course = await getOwnedCourse(courseId, auth.user.id);
   if (!course) return json({ message: 'Course not found.' }, 404);
   if (course.review_status !== 'draft' || course.is_published) {
-    return json({ message: 'Only a draft can be deleted. Contact us to remove another course.' }, 409);
+    return json({ message: 'Only a draft can be deleted. Write to us in the chat to remove another course.' }, 409);
   }
 
   const removed = await academyRestFetch(`courses?id=eq.${encodeURIComponent(courseId)}`, {
