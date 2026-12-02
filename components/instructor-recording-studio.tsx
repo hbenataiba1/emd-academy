@@ -1,5 +1,6 @@
 'use client';
 
+import { GuideButton } from '@/components/instructor-guide';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -1410,6 +1411,7 @@ export function InstructorRecordingStudio({
                 <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#34d4c6]">Recording studio</p>
                 <h2 className="text-xl font-black sm:text-2xl">Record your lesson</h2>
               </div>
+              <GuideButton className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/20 px-3 text-sm font-bold text-white transition hover:bg-white/10" />
               <button
                 type="button"
                 onClick={closeStudio}

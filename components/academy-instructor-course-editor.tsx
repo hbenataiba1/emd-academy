@@ -24,6 +24,7 @@ import {
 
 import { courseStatusLabel } from '@/components/academy-instructor-courses-page';
 import { useConfirm } from '@/components/confirm-dialog';
+import { GuideButton } from '@/components/instructor-guide';
 import { InstructorRecordingStudio } from '@/components/instructor-recording-studio';
 import { FormSkeleton } from '@/components/instructor-skeletons';
 import { getAcademyAuthHeader, getStoredAcademySession } from '@/lib/academy-session';
@@ -690,6 +691,7 @@ export function AcademyInstructorCourseEditor({ courseId }: { courseId: string }
         </div>
 
         <div className="flex items-center gap-2">
+          <GuideButton className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#d9d1ee] bg-white px-3 text-sm font-bold text-[#6d28d9] transition hover:border-[#7c3aed] hover:bg-[#f4f0ff]" />
           <Link href="/academy/instructor/courses" aria-label="Close" className="rounded-xl p-2 text-[#8e879f] transition hover:bg-[#f1eef8] hover:text-[#3b3650]">
             <X className="size-5" aria-hidden="true" />
           </Link>

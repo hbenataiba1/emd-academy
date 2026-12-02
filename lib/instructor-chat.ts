@@ -108,7 +108,8 @@ export async function alertTeam(input: { instructorId: string; name: string; ema
 export async function alertInstructor(instructorId: string) {
   const presence = await getPresence(instructorId);
   if (!shouldEmail(presence?.instructor_seen_at, presence?.instructor_emailed_at, AWAY_MS.instructor)) {
-    return { sent: false, reason: 'connected_or_already_told' };
+    const seen = presence?.instructor_seen_at ? new Date(presence.instructor_seen_at).getTime() : 0;
+    return { sent: false, reason: Date.now() - seen < AWAY_MS.instructor ? 'connected' : 'already_emailed' };
   }
 
   const [instructorResponse, messageResponse] = await Promise.all([

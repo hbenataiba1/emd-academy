@@ -194,6 +194,17 @@ function cardPlace(box: Box | null): { top: number; left: number } {
   return free ?? corners[0];
 }
 
+const OPEN_EVENT = 'instructor-guide-open';
+
+/** The "Guide" button of the menus: opens the guide at the page where the instructor is. */
+export function GuideButton({ className, label = 'Guide' }: { className: string; label?: string }) {
+  return (
+    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))} className={className} title="Show me what to do on this page">
+      <CircleHelp className="size-4 shrink-0" aria-hidden="true" /> {label}
+    </button>
+  );
+}
+
 export function InstructorGuide() {
   const pathname = usePathname();
   const [saved, setSaved] = useState<Saved | null>(null);
@@ -213,6 +224,18 @@ export function InstructorGuide() {
   useEffect(() => {
     setSaved(load());
   }, []);
+
+  // asked from a menu
+  useEffect(() => {
+    const show = () => {
+      const here = whereAmI(pathname);
+      const first = STEPS.findIndex((step) => step.where === here);
+      pending.current = null;
+      update({ index: first >= 0 ? first : 0, status: 'active' });
+    };
+    window.addEventListener(OPEN_EVENT, show);
+    return () => window.removeEventListener(OPEN_EVENT, show);
+  }, [pathname, update]);
 
   // follow the instructor: where is he, and what should be shown?
   useEffect(() => {
@@ -283,21 +306,9 @@ export function InstructorGuide() {
   if (!saved || where === 'other' || waiting) return null;
 
   const step = STEPS[saved.index];
-  const stepsHere = STEPS.map((item, index) => ({ item, index })).filter(({ item }) => item.where === where);
 
-  // closed or finished: only a small button to open the guide again
-  if (saved.status !== 'active' || !step || step.where !== where) {
-    if (saved.status === 'active' && stepsHere.length === 0) return null;
-    return (
-      <button
-        type="button"
-        onClick={() => update({ index: stepsHere[0]?.index ?? 0, status: 'active' })}
-        className="fixed bottom-[76px] right-[88px] z-[130] inline-flex items-center gap-2 rounded-full bg-[#7c3aed] px-4 py-3 text-sm font-black text-white shadow-xl hover:bg-[#6d31dc]"
-      >
-        <CircleHelp className="size-4" aria-hidden="true" /> Guide
-      </button>
-    );
-  }
+  // closed or finished: nothing on screen (the "Guide" button of the menus opens it again)
+  if (saved.status !== 'active' || !step || step.where !== where) return null;
 
   const backHere = saved.index > 0 && STEPS[saved.index - 1].where === where;
 

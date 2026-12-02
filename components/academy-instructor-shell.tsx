@@ -1,7 +1,7 @@
 'use client';
 
 import { InstructorChat } from '@/components/instructor-chat';
-import { InstructorGuide } from '@/components/instructor-guide';
+import { GuideButton, InstructorGuide } from '@/components/instructor-guide';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -245,7 +245,8 @@ export function InstructorShell({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
 
-            <div className="shrink-0 lg:mt-auto lg:pt-3">
+            <div className="flex shrink-0 gap-2 lg:mt-auto lg:flex-col lg:pt-3">
+              <GuideButton label="Guide me" className="flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#d9d1ee] bg-white px-4 text-sm font-bold text-[#6d28d9] transition hover:border-[#7c3aed] hover:bg-[#f4f0ff]" />
               <button
                 type="button"
                 onClick={() => void addCourse()}
